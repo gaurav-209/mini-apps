@@ -1,0 +1,256 @@
+/* ---------- App shell ---------- */
+.vc-app { --ui-ink: #111827; --ui-muted: #6b7280; --ui-line: #e5e7eb; --ui-accent: #4f46e5; background: #f6f7fb; min-height: calc(100vh - 52px); padding: 32px 20px 56px; color: var(--ui-ink); }
+.vc-app .inner { max-width: 1160px; margin: 0 auto; }
+.vc-title { margin: 0; font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.vc-lead { margin: 6px 0 28px; color: var(--ui-muted); }
+
+.vc-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 28px; font-size: 14px; color: var(--ui-muted); }
+.vc-steps li { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: #fff; border: 1px solid var(--ui-line); }
+.vc-steps .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #f3f4f6; color: #4b5563; font-weight: 700; font-size: 12px; }
+.vc-steps .on { color: var(--ui-ink); font-weight: 700; border-color: color-mix(in srgb, var(--ui-accent) 35%, #fff); }
+.vc-steps .on .n { background: var(--ui-accent); color: #fff; }
+
+.vc-row { display: flex; align-items: center; gap: 8px; }
+.vc-row.wrap { flex-wrap: wrap; }
+.vc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 42px; padding: 0 18px;
+  border-radius: 12px; border: 1px solid var(--ui-ink); background: var(--ui-ink); color: #fff;
+  font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.1s;
+}
+.vc-btn:hover { background: #1f2937; }
+.vc-btn:active { transform: translateY(1px); }
+.vc-btn:disabled { opacity: 0.6; cursor: progress; }
+.vc-btn.ghost { background: #fff; color: var(--ui-ink); border-color: var(--ui-line); }
+.vc-btn.ghost:hover { background: #f9fafb; border-color: #d1d5db; }
+.vc-btn.sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+.vc-btn.lg { height: 48px; padding: 0 26px; font-size: 15px; }
+.vc-link { border: 0; background: none; padding: 0 6px; color: var(--ui-accent); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.vc-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(336px, 1fr)); gap: 24px; justify-items: center; }
+.vc-tile { width: 100%; max-width: 384px; padding: 24px 24px 20px; background: #fff; border: 1px solid var(--ui-line); border-radius: 22px; display: flex; flex-direction: column; align-items: center; }
+.vc-tile > h3 { align-self: stretch; font-size: 16px; font-weight: 700; margin: 18px 0 2px; }
+.vc-tile > p { align-self: stretch; font-size: 13px; color: var(--ui-muted); margin: 0 0 14px; }
+.vc-tile > .vc-row { align-self: stretch; }
+@media (max-width: 420px) { .vc-tile { padding: 0; background: none; border: 0; } }
+
+.vc-fill { display: grid; gap: 36px; align-items: start; }
+@media (min-width: 992px) { .vc-fill { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; } }
+.vc-form { background: #fff; border: 1px solid var(--ui-line); border-radius: 22px; padding: 28px; }
+.vc-form .vc-lead { margin-bottom: 22px; }
+.vc-field { margin-bottom: 16px; }
+.vc-field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.vc-field .req { color: #dc2626; }
+.vc-field .opt { color: var(--ui-muted); font-weight: 400; font-size: 13px; }
+.vc-field input {
+  width: 100%; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #d1d5db; background: #fff; font-size: 15px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.vc-field input::placeholder { color: #9ca3af; }
+.vc-field input:focus { outline: 0; border-color: var(--ui-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent) 15%, transparent); }
+.vc-field input:user-invalid { border-color: #dc2626; }
+.vc-error { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #fef2f2; color: #b91c1c; font-weight: 600; font-size: 14px; }
+.vc-form .vc-btn.lg { width: 100%; margin-top: 8px; }
+.vc-preview { position: sticky; top: 76px; }
+.vc-preview .vc-capture { margin-bottom: 28px; }
+@media (max-width: 420px) { .vc-app { padding: 24px 16px 48px; } .vc-form { padding: 20px; } }
+
+.vc-flip { width: 336px; height: 192px; perspective: 1200px; }
+.vc-flip .inner3d { position: relative; width: 100%; height: 100%; transition: transform 0.6s ease; transform-style: preserve-3d; }
+.vc-flip.is-flipped .inner3d { transform: rotateY(180deg); }
+.vc-flip .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.vc-flip .face.back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .vc-flip .inner3d { transition: none; } }
+
+.vc-capture { width: fit-content; }
+.vc-side-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7280; margin: 0 0 10px; }
+
+.vc-result { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
+.vc-result figure { margin: 0; flex: 1 1 320px; max-width: 504px; }
+.vc-result img { width: 100%; height: auto; display: block; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+.vc-result figcaption { font-size: 13px; color: #6b7280; margin-top: 8px; }
+
+/* ---------- Card base: 336x192 = 3.5in x 2in ---------- */
+.vc {
+  width: 336px; height: 192px; flex: none; position: relative; overflow: hidden;
+  border-radius: 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+  font-family: 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.25;
+  text-align: left; overflow-wrap: anywhere;
+}
+.vc h3, .vc p, .vc ul { margin: 0; padding: 0; }
+.vc ul { list-style: none; }
+.vc-stack { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px; }
+.vc-center { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 16px 24px; }
+.vc-contact { font-size: 9.5px; display: flex; flex-direction: column; gap: 3px; }
+.vc-contact li { display: flex; }
+.vc-contact b { flex: none; width: 12px; font-weight: 700; opacity: 0.6; }
+.serif { font-family: Georgia, 'Times New Roman', serif; }
+
+/* 1. Classic Blue */
+.vc-classic { background: #fff; color: #212529; }
+.vc-classic .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: #007bff; }
+.vc-classic .vc-stack { padding-left: 26px; }
+.vc-classic .head { display: flex; justify-content: space-between; gap: 12px; }
+.vc-classic h3 { font-size: 16px; font-weight: 700; }
+.vc-classic .role { font-size: 11px; color: #6c757d; margin-top: 2px; }
+.vc-classic .avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; background: #e9f2ff; color: #007bff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.vc-classic .vc-contact img { width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.vc-classic .company { text-align: right; color: #007bff; font-size: 11px; font-weight: 600; }
+.vc-classic-back { background: #007bff; color: #fff; }
+.vc-classic-back h3 { font-size: 19px; font-weight: 700; }
+.vc-classic-back .rule { width: 32px; height: 2px; background: rgba(255, 255, 255, 0.7); }
+.vc-classic-back p { font-size: 10px; opacity: 0.9; }
+
+/* 2. Minimal White */
+.vc-minimal { background: #fff; color: #111; }
+.vc-minimal .vc-stack { padding: 24px 26px; }
+.vc-minimal h3 { font-size: 17px; font-weight: 600; letter-spacing: 0.01em; }
+.vc-minimal .role { font-size: 9px; color: #777; text-transform: uppercase; letter-spacing: 0.14em; margin-top: 4px; }
+.vc-minimal .rule { display: block; width: 24px; height: 1px; background: #111; margin-bottom: 10px; }
+.vc-minimal .vc-contact { font-size: 9px; color: #555; }
+.vc-minimal-back { background: #111; color: #fff; }
+.vc-minimal-back .mono { font-size: 34px; font-weight: 300; letter-spacing: 0.3em; padding-left: 0.3em; }
+.vc-minimal-back .co { font-size: 8.5px; letter-spacing: 0.3em; text-transform: uppercase; color: #aaa; }
+
+/* 3. Luxe Gold */
+.vc-luxe { background: #0e0e0e; color: #e8e2d6; }
+.vc-luxe .frame { position: absolute; inset: 8px; border: 1px solid #c9a45c; }
+.vc-luxe h3 { font-family: Georgia, serif; font-size: 17px; font-weight: 400; color: #d9b871; text-transform: uppercase; letter-spacing: 0.16em; }
+.vc-luxe .role { font-size: 8.5px; color: #bdb5a6; text-transform: uppercase; letter-spacing: 0.2em; }
+.vc-luxe .rule { width: 28px; height: 1px; background: #c9a45c; margin: 2px 0; }
+.vc-luxe .vc-contact { font-size: 8.5px; color: #e8e2d6; gap: 2px; }
+.vc-luxe-back .seal { width: 62px; height: 62px; border-radius: 50%; border: 1px solid #c9a45c; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 22px; color: #d9b871; letter-spacing: 0.06em; }
+.vc-luxe-back .co { font-size: 9px; color: #d9b871; text-transform: uppercase; letter-spacing: 0.3em; margin-top: 4px; }
+
+/* 4. Full-bleed Cobalt */
+.vc-cobalt { background: #1f3cff; color: #fff; }
+.vc-cobalt h3 { font-size: 20px; font-weight: 700; }
+.vc-cobalt .role { font-size: 10px; opacity: 0.8; margin-top: 3px; }
+.vc-cobalt .vc-contact b { opacity: 0.55; }
+.vc-cobalt .web { align-self: flex-end; font-size: 9.5px; opacity: 0.85; }
+.vc-cobalt .big { font-size: 24px; font-weight: 800; line-height: 1.05; }
+
+/* 5. Letter Pattern */
+.vc-letter { background: #f6f1e7; color: #2b2b2b; }
+.vc-letter .giant { position: absolute; right: -6px; top: -42px; font-family: Georgia, serif; font-size: 230px; line-height: 1; color: #e8dcc4; }
+.vc-letter h3 { font-family: Georgia, serif; font-size: 18px; font-weight: 700; }
+.vc-letter .role { font-size: 10px; color: #8a6d3b; margin-top: 2px; }
+.vc-letter .co { font-size: 9px; color: #6b6b6b; margin-top: 2px; }
+.vc-letter-back { background: #2b2b2b; color: #f6f1e7; }
+.vc-letter-back .pattern { position: absolute; inset: -6px; display: flex; flex-wrap: wrap; }
+.vc-letter-back .pattern span { width: 31px; height: 31px; text-align: center; font-family: Georgia, serif; font-size: 22px; line-height: 31px; color: #3d3a35; }
+.vc-letter-back .plate { background: #f6f1e7; color: #2b2b2b; padding: 10px 20px; }
+.vc-letter-back .plate h3 { font-family: Georgia, serif; font-size: 16px; }
+.vc-letter-back .plate p { font-size: 9px; color: #8a6d3b; margin-top: 2px; }
+
+/* 6. Developer Terminal */
+.vc-term { background: #0d1117; color: #c9d1d9; font-family: Consolas, Menlo, 'Courier New', monospace; }
+.vc-term .dots { display: flex; gap: 5px; padding: 12px 14px 0; }
+.vc-term .dots i { width: 7px; height: 7px; border-radius: 50%; background: #ff5f57; }
+.vc-term .dots i:nth-child(2) { background: #febc2e; }
+.vc-term .dots i:nth-child(3) { background: #28c840; }
+.vc-term .code { padding: 8px 16px; font-size: 9.5px; line-height: 1.5; }
+.vc-term .row-i { padding-left: 14px; }
+.vc-term .k { color: #ff7b72; }
+.vc-term .p { color: #79c0ff; }
+.vc-term .s { color: #a5d6ff; }
+.vc-term .tag { font-size: 17px; color: #7ee787; font-weight: 700; }
+.vc-term .cm { font-size: 10px; color: #8b949e; }
+.vc-term .prompt { font-size: 11px; color: #c9d1d9; margin-top: 6px; }
+.vc-term .cursor { display: inline-block; width: 7px; height: 12px; background: #c9d1d9; vertical-align: -2px; }
+
+/* 7. Sage Botanical */
+.vc-sage { background: #f4efe6; color: #344e41; }
+.vc-sage .c1, .vc-sage-back .c1 { position: absolute; width: 170px; height: 170px; border-radius: 50%; right: -60px; bottom: -80px; background: #a3b18a; opacity: 0.55; }
+.vc-sage .c2, .vc-sage-back .c2 { position: absolute; width: 90px; height: 90px; border-radius: 50%; right: 60px; bottom: -50px; background: #dad7cd; }
+.vc-sage h3 { font-family: Georgia, serif; font-size: 18px; font-weight: 400; }
+.vc-sage .role { font-family: Georgia, serif; font-style: italic; font-size: 10.5px; color: #588157; margin-top: 2px; }
+.vc-sage .co { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; color: #3a5a40; }
+.vc-sage-back { background: #344e41; color: #f4efe6; }
+.vc-sage-back .c1 { background: #3a5a40; opacity: 1; right: auto; left: -50px; bottom: -70px; }
+.vc-sage-back .c2 { background: #588157; opacity: 0.45; right: -20px; top: -30px; bottom: auto; }
+.vc-sage-back h3 { font-family: Georgia, serif; font-size: 19px; font-weight: 400; }
+.vc-sage-back p { font-family: Georgia, serif; font-style: italic; font-size: 10px; color: #dad7cd; }
+
+/* 8. Bold Yellow */
+.vc-bold { background: #ffd60a; color: #111; }
+.vc-bold h3 { font-size: 24px; font-weight: 900; text-transform: uppercase; line-height: 0.95; letter-spacing: -0.01em; }
+.vc-bold .role { font-size: 10px; font-weight: 700; margin-top: 6px; }
+.vc-bold .vc-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; font-size: 9px; font-weight: 600; }
+.vc-bold-back { background: #111; color: #ffd60a; }
+.vc-bold-back .co { position: absolute; left: 22px; top: 20px; right: 22px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+.vc-bold-back .mono { position: absolute; right: 16px; bottom: -14px; font-size: 96px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+
+/* 9. Geometric */
+.vc-geo { background: #fff; color: #011627; }
+.vc-geo .g1, .vc-geo-back .g1 { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: #2ec4b6; right: -30px; top: -40px; }
+.vc-geo .g2, .vc-geo-back .g2 { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: #ff6b6b; right: 52px; top: 26px; opacity: 0.9; }
+.vc-geo .g3, .vc-geo-back .g3 { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #011627; right: 30px; top: 78px; }
+.vc-geo .top { max-width: 62%; }
+.vc-geo h3 { font-size: 17px; font-weight: 700; }
+.vc-geo .role { font-size: 10px; color: #1a9c90; font-weight: 600; margin-top: 2px; }
+.vc-geo-back { background: #011627; color: #fff; }
+.vc-geo-back .g3 { background: #fdfffc; }
+.vc-geo-back h3 { font-size: 19px; font-weight: 700; }
+.vc-geo-back p { font-size: 10px; color: #2ec4b6; margin-top: 2px; }
+
+/* 10. Elegant Serif */
+.vc-burg { background: #fbf7f2; color: #7b2335; }
+.vc-burg .frame, .vc-burg-back .frame { position: absolute; inset: 7px; border: 3px double #7b2335; }
+.vc-burg .vc-center { gap: 3px; }
+.vc-burg .co { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: #9a5a66; }
+.vc-burg h3 { font-family: Georgia, serif; font-size: 18px; font-weight: 400; }
+.vc-burg .role { font-family: Georgia, serif; font-style: italic; font-size: 10px; color: #5c3a40; }
+.vc-burg .orn { font-size: 8px; margin: 2px 0; }
+.vc-contact.inline { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: 8.5px; color: #5c3a40; }
+.vc-burg-back { background: #7b2335; color: #fbf7f2; }
+.vc-burg-back .frame { border-color: #e9d9c8; }
+.vc-burg-back h3 { font-family: Georgia, serif; font-size: 19px; font-weight: 400; }
+.vc-burg-back p { font-family: Georgia, serif; font-style: italic; font-size: 10px; color: #e9d9c8; }
+
+/* 11. Neon Night */
+.vc-neon { background: #0b0221; color: #fff; }
+.vc-neon .line { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(#ff2bd6, #2de2e6); }
+.vc-neon h3 { font-size: 19px; font-weight: 700; text-shadow: 0 0 10px #ff2bd6; }
+.vc-neon .role { font-size: 10px; color: #2de2e6; text-shadow: 0 0 6px rgba(45, 226, 230, 0.7); margin-top: 3px; }
+.vc-neon .vc-contact { color: #c9c3ff; }
+.vc-neon .vc-contact b { color: #ff2bd6; opacity: 1; }
+.vc-neon .mono { font-size: 44px; font-weight: 800; color: #ffe6fb; text-shadow: 0 0 12px #ff2bd6, 0 0 28px #ff2bd6; letter-spacing: 0.08em; }
+.vc-neon .co { font-size: 10px; color: #2de2e6; letter-spacing: 0.24em; text-transform: uppercase; text-shadow: 0 0 6px rgba(45, 226, 230, 0.7); }
+
+/* 12. Swiss Red */
+.vc-swiss { background: #fff; color: #111; display: flex; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.vc-swiss .block { width: 92px; flex: none; background: #e63946; color: #fff; display: flex; align-items: flex-end; padding: 14px; }
+.vc-swiss .block span { font-size: 28px; font-weight: 700; line-height: 1; }
+.vc-swiss .vc-stack { flex: 1; padding: 18px 18px; }
+.vc-swiss h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.vc-swiss .role { font-size: 9.5px; margin-top: 3px; color: #e63946; font-weight: 600; }
+.vc-swiss .vc-contact { font-size: 9px; }
+.vc-swiss-back { background: #e63946; color: #fff; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.vc-swiss-back .web { font-size: 10px; font-weight: 600; }
+.vc-swiss-back .rule { display: block; width: 100%; height: 2px; background: #fff; margin-bottom: 8px; }
+.vc-swiss-back h3 { font-size: 24px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+
+/* 13. Sunset Gradient */
+.vc-sunset { background: #fff; color: #2d2d2d; }
+.vc-sunset .bar { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, #ff7e5f, #feb47b, #ff4e88); }
+.vc-sunset h3 { font-size: 17px; font-weight: 700; }
+.vc-sunset .role { font-size: 10px; color: #e8603f; font-weight: 600; margin-top: 2px; }
+.vc-sunset .co { font-size: 9px; color: #888; margin-top: 2px; }
+.vc-sunset .vc-contact b { color: #ff4e88; opacity: 1; }
+.vc-sunset-back { background: linear-gradient(135deg, #ff7e5f, #feb47b 50%, #ff4e88); color: #fff; }
+.vc-sunset-back h3 { font-size: 21px; font-weight: 800; }
+.vc-sunset-back p { font-size: 10px; font-weight: 600; }
+
+/* 14. Corporate Split */
+.vc-split { background: #fff; color: #1d3557; display: flex; }
+.vc-split .side { width: 116px; flex: none; background: #1d3557; color: #f1faee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; text-align: center; }
+.vc-split .seal { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #a8dadc; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+.vc-split .co { font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.vc-split .vc-stack { flex: 1; padding: 20px 18px; }
+.vc-split h3 { font-size: 16px; font-weight: 700; }
+.vc-split .role { font-size: 10px; color: #457b9d; margin-top: 2px; }
+.vc-split .vc-contact { font-size: 9px; }
+.vc-split-back { background: #1d3557; color: #f1faee; }
+.vc-split-back .stripe { position: absolute; right: 0; top: 0; bottom: 0; width: 14px; background: #a8dadc; }
+.vc-split-back h3 { font-size: 20px; font-weight: 700; }
+.vc-split-back p { font-size: 10px; color: #a8dadc; }
