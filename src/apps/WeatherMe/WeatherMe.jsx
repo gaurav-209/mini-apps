@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import './WeatherMe.css'
 
-// Free weatherapi.com key (it ships to the browser either way). Free plan = 3-day forecast.
-const API_KEY = '5f114b623b2c42d49c3102625230807'
+// weatherapi.com key from .env (VITE_WEATHER_API_KEY). Vite bakes it into the bundle, so use a free-plan key.
+const API_KEY = import.meta.env.VITE_WEATHER_API_KEY
 const apiUrl = (q) =>
   `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${encodeURIComponent(q)}&days=3&aqi=yes&alerts=no`
 

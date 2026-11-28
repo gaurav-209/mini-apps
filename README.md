@@ -3,10 +3,13 @@
 A dashboard of small React apps. Each app opens at its own link (`#/visiting-card`, `#/weatherme`) and its code only loads when opened.
 
 ```bash
+cp .env.example .env   # add your free weatherapi.com key
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 ```
+
+**Deploying (Vercel):** import the repo, keep the Vite defaults, and add `VITE_WEATHER_API_KEY` under Environment Variables. Routing is hash-based, so no rewrites are needed.
 
 ## Apps
 
